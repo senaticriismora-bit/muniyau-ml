@@ -2,12 +2,13 @@
    MuniYau ML — Sistema de diseño institucional
    Basado en Modern Web Guidance (Google Chrome):
    oklch + color-mix, rem/clamp, container queries,
-   color-scheme light/dark, :focus-visible, :user-invalid,
+   color-scheme claro por defecto, :focus-visible, :user-invalid,
    <dialog>, scrollbar-color, accent-color, text-wrap.
    ============================================================ */
 
 :root {
-  color-scheme: light dark;
+  /* Tema claro por defecto (el botón "Tema" permite alternar a oscuro) */
+  color-scheme: light;
 
   /* — Paleta institucional (oklch) — */
   --brand-light: oklch(0.38 0.09 255);

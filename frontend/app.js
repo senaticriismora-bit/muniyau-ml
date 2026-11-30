@@ -354,12 +354,10 @@ document.addEventListener('DOMContentLoaded', () => {
   scrim.addEventListener('click', closeDrawer);
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
 
-  // Tema claro/oscuro (respeta preferencia del sistema por defecto)
+  // Tema claro por defecto (el botón permite alternar a oscuro)
   document.getElementById('btnTheme').addEventListener('click', () => {
     const root = document.documentElement;
-    const current = root.style.colorScheme;
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const effective = current || (prefersDark ? 'dark' : 'light');
+    const effective = root.style.colorScheme || 'light';
     root.style.colorScheme = effective === 'dark' ? 'light' : 'dark';
     announce(effective === 'dark' ? 'Modo claro activado.' : 'Modo oscuro activado.');
   });

@@ -3,354 +3,522 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MuniYau ML — Gestión Documental, Priorización y Selección de CVs</title>
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#1e3a5f" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f1e33" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="Sistema de gestión documental con priorización predictiva y selección de currículos CAS para la Municipalidad Provincial de Yau." />
+  <title>MuniYau ML — Gestión Documental y Priorización Predictiva</title>
   <link rel="stylesheet" href="/static/styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
   <div id="app" class="layout">
-    <!-- Sidebar Institucional -->
-    <aside class="sidebar">
+    <!-- Barra lateral institucional -->
+    <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
       <div class="brand">
-        <div class="brand-badge">MY</div>
-        <div>
-          <div class="brand-title">MuniYau ML</div>
-          <div class="brand-sub">Municipalidad Prov. de Yau</div>
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none" aria-hidden="true">
+            <path d="M16 3 28 11v3H4v-3L16 3Z" fill="currentColor" opacity=".95"/>
+            <path d="M6 16h3v10H6zM14.5 16h3v10h-3zM23 16h3v10h-3z" fill="currentColor" opacity=".7"/>
+            <path d="M3 28h26v2H3z" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <p class="brand-title">MuniYau <span>ML</span></p>
+          <p class="brand-sub">Municipalidad Provincial de Yau</p>
         </div>
       </div>
 
-      <nav class="nav-group">
-        <div class="nav-label">GESTIÓN INTELIGENTE</div>
-        <button class="nav-item active" data-view="dashboard">Panel de Control ML</button>
-        <button class="nav-item" data-view="tramites">Mesa de Partes y Priorización</button>
-        <button class="nav-item" data-view="alertas">Alertas y Transparencia</button>
-        <div class="nav-label">TALENTO HUMANO (CAS)</div>
-        <button class="nav-item" data-view="cvs">Selección de Currículos ML</button>
-        <div class="nav-label">EVALUACIÓN Y MEJORA</div>
-        <button class="nav-item" data-view="metricas">Métricas ML y Feedback</button>
+      <nav class="nav" aria-label="Secciones del sistema">
+        <p class="nav-heading">Gestión inteligente</p>
+        <button class="nav-item is-active" data-view="dashboard" aria-current="page">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Panel de control</span>
+        </button>
+        <button class="nav-item" data-view="tramites">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>
+          <span>Mesa de partes</span>
+        </button>
+        <button class="nav-item" data-view="alertas">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span>Alertas y transparencia</span>
+        </button>
+
+        <p class="nav-heading">Talento humano</p>
+        <button class="nav-item" data-view="cvs">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Selección de CVs CAS</span>
+        </button>
+
+        <p class="nav-heading">Evaluación</p>
+        <button class="nav-item" data-view="metricas">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-8"/></svg>
+          <span>Métricas y feedback</span>
+        </button>
       </nav>
 
-      <div class="sidebar-footer">
+      <div class="sidebar-foot">
         <div class="user-card">
-          <div class="avatar" id="userAvatar">CM</div>
-          <div>
-            <div class="user-name" id="userName">Christian Mora</div>
-            <div class="user-role" id="userRole">ADMIN · SG</div>
+          <span class="avatar" id="userAvatar" aria-hidden="true">CM</span>
+          <div class="user-meta">
+            <p class="user-name" id="userName">Christian Mora</p>
+            <p class="user-role" id="userRole">ADMIN · SG</p>
           </div>
         </div>
-        <div class="privacy-note">Ley N.° 29733 · Ley N.° 27806</div>
+        <p class="legal-note">Ley N.° 29733 · Ley N.° 27806<br />Datos protegidos con hash SHA-256</p>
       </div>
     </aside>
 
-    <!-- Contenido Principal -->
-    <main class="main">
+    <div class="scrim" id="scrim" hidden></div>
+
+    <!-- Contenido principal -->
+    <main class="main" id="contenido">
       <header class="topbar">
-        <div>
-          <h1 id="viewTitle">Panel de Control Predictivo</h1>
-          <p id="viewSubtitle">Priorización de trámites críticos, detección de cuellos de botella y alertas en tiempo real</p>
+        <div class="topbar-lead">
+          <button class="icon-btn menu-btn" id="btnMenu" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="sidebar">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div>
+            <h1 id="viewTitle">Panel de control predictivo</h1>
+            <p id="viewSubtitle">Priorización de trámites críticos, detección de cuellos de botella y alertas en tiempo real.</p>
+          </div>
         </div>
         <div class="topbar-actions">
-          <button class="btn btn-outline" id="btnQuickTrack">Consulta Ciudadana</button>
-          <button class="btn btn-primary" id="btnNewTramite">+ Nuevo Trámite</button>
+          <button class="btn btn-ghost" id="btnTheme" aria-label="Cambiar entre modo claro y oscuro" title="Cambiar tema">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <span>Tema</span>
+          </button>
+          <button class="btn btn-ghost" id="btnQuickTrack">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            Consulta ciudadana
+          </button>
+          <button class="btn btn-primary" id="btnNewTramite">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Nuevo trámite
+          </button>
         </div>
       </header>
 
-      <!-- VISTA 1: PANEL DE CONTROL -->
-      <section id="view-dashboard" class="view active">
-        <div class="kpi-grid" id="kpiGrid"></div>
+      <!-- Vista: Panel de control -->
+      <section id="view-dashboard" class="view is-active" aria-labelledby="viewTitle">
+        <div class="kpi-grid" id="kpiGrid" aria-live="polite"></div>
 
         <div class="grid-2">
-          <div class="card">
-            <div class="card-header">
-              <h3>Cuellos de Botella por Área Municipal</h3>
-              <span class="badge badge-info">Riesgo predictivo ML</span>
-            </div>
+          <article class="card">
+            <header class="card-head">
+              <div>
+                <h2>Cuellos de botella por área</h2>
+                <p class="card-desc">Riesgo promedio de retraso según el modelo predictivo.</p>
+              </div>
+              <span class="badge badge-neutral">Riesgo ML</span>
+            </header>
             <div id="bottlenecksChart" class="bars-list"></div>
-          </div>
+          </article>
 
-          <div class="card">
-            <div class="card-header">
-              <h3>Rendimiento de Modelos Machine Learning</h3>
-              <span class="badge badge-success">Validación 80/20 real</span>
-            </div>
-            <div id="mlSummaryList" class="ml-summary-list"></div>
-          </div>
+          <article class="card">
+            <header class="card-head">
+              <div>
+                <h2>Rendimiento de modelos</h2>
+                <p class="card-desc">Validación 80/20 sobre datos históricos reales.</p>
+              </div>
+              <span class="badge badge-ok">Validado</span>
+            </header>
+            <ul id="mlSummaryList" class="ml-list"></ul>
+          </article>
         </div>
 
-        <div class="card">
-          <div class="card-header">
-            <h3>Cola Prioritaria de Trámites Críticos (Ordenada por Score de Riesgo)</h3>
-            <button class="btn btn-sm btn-outline" onclick="switchView('tramites')">Ver todos</button>
-          </div>
+        <article class="card">
+          <header class="card-head">
+            <div>
+              <h2>Cola prioritaria de trámites críticos</h2>
+              <p class="card-desc">Ordenada por puntaje de riesgo de retraso.</p>
+            </div>
+            <button class="btn btn-sm btn-ghost" onclick="switchView('tramites')">Ver todos</button>
+          </header>
           <div class="table-wrap">
             <table>
+              <caption class="visually-hidden">Trámites con mayor riesgo de retraso</caption>
               <thead>
                 <tr>
-                  <th>Expediente</th>
-                  <th>Trámite / Asunto</th>
-                  <th>Área Derivada ML</th>
-                  <th>Prioridad</th>
-                  <th>Riesgo Retraso</th>
-                  <th>Tiempo Est.</th>
-                  <th>Estado</th>
+                  <th scope="col">Expediente</th>
+                  <th scope="col">Trámite / Asunto</th>
+                  <th scope="col">Área derivada</th>
+                  <th scope="col">Prioridad</th>
+                  <th scope="col">Riesgo</th>
+                  <th scope="col">Tiempo est.</th>
+                  <th scope="col">Estado</th>
                 </tr>
               </thead>
               <tbody id="criticalQueueBody"></tbody>
             </table>
           </div>
-        </div>
+        </article>
       </section>
 
-      <!-- VISTA 2: MESA DE PARTES Y PRIORIZACIÓN -->
-      <section id="view-tramites" class="view">
-        <div class="card">
-          <div class="toolbar">
-            <select id="filterPrioridad">
-              <option value="">Todas las prioridades</option>
-              <option value="CRITICA">CRÍTICA</option>
-              <option value="ALTA">ALTA</option>
-              <option value="MEDIA">MEDIA</option>
-              <option value="BAJA">BAJA</option>
-            </select>
-            <select id="filterArea">
-              <option value="">Todas las áreas</option>
-              <option value="GDE">GDE - Desarrollo Económico</option>
-              <option value="GRD">GRD - Defensa Civil / ITSE</option>
-              <option value="GDU">GDU - Desarrollo Urbano</option>
-              <option value="GAT">GAT - Admin. Tributaria</option>
-              <option value="SG">SG - Secretaría General</option>
-            </select>
-            <select id="filterEstado">
-              <option value="">Todos los estados</option>
-              <option value="RECIBIDO">RECIBIDO</option>
-              <option value="EN_EVALUACION">EN EVALUACIÓN</option>
-              <option value="OBSERVADO">OBSERVADO</option>
-              <option value="RESUELTO">RESUELTO</option>
-            </select>
-            <button class="btn btn-primary" id="btnRefreshTramites">Filtrar</button>
-          </div>
+      <!-- Vista: Mesa de partes -->
+      <section id="view-tramites" class="view" aria-labelledby="viewTitle">
+        <article class="card">
+          <form class="toolbar" id="filterForm" aria-label="Filtrar trámites">
+            <div class="field">
+              <label for="filterPrioridad">Prioridad</label>
+              <select id="filterPrioridad">
+                <option value="">Todas</option>
+                <option value="CRITICA">Crítica</option>
+                <option value="ALTA">Alta</option>
+                <option value="MEDIA">Media</option>
+                <option value="BAJA">Baja</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filterArea">Área municipal</label>
+              <select id="filterArea">
+                <option value="">Todas</option>
+                <option value="GDE">GDE · Desarrollo Económico</option>
+                <option value="GRD">GRD · Defensa Civil / ITSE</option>
+                <option value="GDU">GDU · Desarrollo Urbano</option>
+                <option value="GAT">GAT · Administración Tributaria</option>
+                <option value="SG">SG · Secretaría General</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filterEstado">Estado</label>
+              <select id="filterEstado">
+                <option value="">Todos</option>
+                <option value="RECIBIDO">Recibido</option>
+                <option value="EN_EVALUACION">En evaluación</option>
+                <option value="OBSERVADO">Observado</option>
+                <option value="RESUELTO">Resuelto</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" id="btnRefreshTramites" type="submit">Filtrar</button>
+          </form>
           <div class="table-wrap">
             <table>
+              <caption class="visually-hidden">Listado de trámites con filtros aplicados</caption>
               <thead>
                 <tr>
-                  <th>Expediente</th>
-                  <th>Ciudadano (DNI Mask)</th>
-                  <th>Asunto y Tipo</th>
-                  <th>Área ML</th>
-                  <th>Prioridad ML</th>
-                  <th>Riesgo</th>
-                  <th>Est. Días</th>
-                  <th>Estado</th>
-                  <th>Acción</th>
+                  <th scope="col">Expediente</th>
+                  <th scope="col">Ciudadano</th>
+                  <th scope="col">Asunto y tipo</th>
+                  <th scope="col">Área ML</th>
+                  <th scope="col">Prioridad ML</th>
+                  <th scope="col">Riesgo</th>
+                  <th scope="col">Est. días</th>
+                  <th scope="col">Estado</th>
+                  <th scope="col"><span class="visually-hidden">Acción</span></th>
                 </tr>
               </thead>
               <tbody id="tramitesBody"></tbody>
             </table>
           </div>
-        </div>
+        </article>
       </section>
 
-      <!-- VISTA 3: ALERTAS CIUDADANAS Y TRANSPARENCIA -->
-      <section id="view-alertas" class="view">
+      <!-- Vista: Alertas -->
+      <section id="view-alertas" class="view" aria-labelledby="viewTitle">
         <div class="grid-2">
-          <div class="card">
-            <div class="card-header">
-              <h3>Portal de Consulta Pública (Ley N.° 27806)</h3>
-              <span class="badge badge-info">Datos protegidos Ley 29733</span>
-            </div>
-            <div class="track-box">
-              <input type="text" id="trackInput" placeholder="Ej: EXP-2026-0001" value="EXP-2026-0001" />
-              <button class="btn btn-primary" id="btnTrackSearch">Consultar</button>
-            </div>
-            <div id="trackResult" class="track-result"></div>
-          </div>
+          <article class="card">
+            <header class="card-head">
+              <div>
+                <h2>Consulta pública de expediente</h2>
+                <p class="card-desc">Portal de transparencia · Ley N.° 27806. Datos protegidos según Ley N.° 29733.</p>
+              </div>
+            </header>
+            <form class="track-form" id="trackForm">
+              <div class="field grow">
+                <label for="trackInput">Número de expediente</label>
+                <input type="text" id="trackInput" placeholder="Ej: EXP-2026-0001" value="EXP-2026-0001" autocomplete="off" spellcheck="false" />
+              </div>
+              <button class="btn btn-primary" id="btnTrackSearch" type="submit">Consultar</button>
+            </form>
+            <div id="trackResult" class="track-result" aria-live="polite"></div>
+          </article>
 
-          <div class="card">
-            <div class="card-header">
-              <h3>Historial de Alertas en Tiempo Real</h3>
-              <span class="badge badge-success">EMAIL / SMS / PORTAL</span>
-            </div>
-            <div id="alertsFeed" class="alerts-feed"></div>
-          </div>
+          <article class="card">
+            <header class="card-head">
+              <div>
+                <h2>Historial de alertas</h2>
+                <p class="card-desc">Notificaciones enviadas por correo, SMS y portal.</p>
+              </div>
+              <span class="badge badge-ok">En tiempo real</span>
+            </header>
+            <div id="alertsFeed" class="feed"></div>
+          </article>
         </div>
       </section>
 
-      <!-- VISTA 4: SELECCIÓN DE CURRÍCULOS CAS (ML) -->
-      <section id="view-cvs" class="view">
-        <div class="card">
-          <div class="card-header">
-            <h3>Ranking Automatizado de Postulantes CAS mediante NLP + RandomForest</h3>
-            <div class="toolbar-inline">
-              <select id="filterCas">
-                <option value="">Todas las convocatorias CAS</option>
-                <option value="CAS-001-2026">CAS-001-2026 · Analista Gestión Documental</option>
-                <option value="CAS-002-2026">CAS-002-2026 · Especialista Inspecciones/Catastro</option>
-                <option value="CAS-003-2026">CAS-003-2026 · Especialista Software e IA</option>
-              </select>
-              <button class="btn btn-primary" id="btnNewCv">+ Evaluar CV con ML</button>
+      <!-- Vista: CVs CAS -->
+      <section id="view-cvs" class="view" aria-labelledby="viewTitle">
+        <article class="card">
+          <header class="card-head card-head--wrap">
+            <div>
+              <h2>Ranking de postulantes CAS</h2>
+              <p class="card-desc">Similitud TF-IDF y RandomForest sobre el perfil del puesto.</p>
             </div>
-          </div>
+            <div class="head-actions">
+              <div class="field">
+                <label for="filterCas" class="visually-hidden">Convocatoria CAS</label>
+                <select id="filterCas">
+                  <option value="">Todas las convocatorias</option>
+                  <option value="CAS-001-2026">CAS-001-2026 · Analista Gestión Documental</option>
+                  <option value="CAS-002-2026">CAS-002-2026 · Especialista Inspecciones / Catastro</option>
+                  <option value="CAS-003-2026">CAS-003-2026 · Especialista Software e IA</option>
+                </select>
+              </div>
+              <button class="btn btn-primary" id="btnNewCv">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                Evaluar CV con ML
+              </button>
+            </div>
+          </header>
           <div class="table-wrap">
             <table>
+              <caption class="visually-hidden">Postulantes evaluados por convocatoria CAS</caption>
               <thead>
                 <tr>
-                  <th>Convocatoria / Puesto</th>
-                  <th>Postulante (DNI)</th>
-                  <th>Grado</th>
-                  <th>Exp. (Años)</th>
-                  <th>Certif.</th>
-                  <th>Score Afinidad ML</th>
-                  <th>Categoría ML</th>
+                  <th scope="col">Convocatoria / Puesto</th>
+                  <th scope="col">Postulante</th>
+                  <th scope="col">Grado</th>
+                  <th scope="col">Exp. (años)</th>
+                  <th scope="col">Certif.</th>
+                  <th scope="col">Afinidad ML</th>
+                  <th scope="col">Categoría</th>
                 </tr>
               </thead>
               <tbody id="cvsBody"></tbody>
             </table>
           </div>
+        </article>
+      </section>
+
+      <!-- Vista: Métricas -->
+      <section id="view-metricas" class="view" aria-labelledby="viewTitle">
+        <div class="grid-2">
+          <article class="card">
+            <header class="card-head">
+              <div>
+                <h2>Métricas y matriz de confusión</h2>
+                <p class="card-desc">Modelo de priorización · importancia de variables.</p>
+              </div>
+              <button class="btn btn-sm btn-primary" id="btnRetrain">Reentrenar con feedback</button>
+            </header>
+            <div id="metricsDetail"></div>
+          </article>
+
+          <article class="card">
+            <header class="card-head">
+              <div>
+                <h2>Feedback recibido</h2>
+                <p class="card-desc">Confirmaciones de ciudadanos y personal municipal.</p>
+              </div>
+              <button class="btn btn-sm btn-ghost" id="btnNewFeedback">Registrar feedback</button>
+            </header>
+            <div id="feedbackList" class="feed"></div>
+          </article>
         </div>
       </section>
 
-      <!-- VISTA 5: MÉTRICAS ML Y FEEDBACK CONTINUO -->
-      <section id="view-metricas" class="view">
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-header">
-              <h3>Métricas Detalladas y Matriz de Confusión (Prioridad)</h3>
-              <button class="btn btn-primary btn-sm" id="btnRetrain">Reentrenar con Feedback</button>
-            </div>
-            <div id="metricsDetail"></div>
-          </div>
-          <div class="card">
-            <div class="card-header">
-              <h3>Feedback Ciudadano y del Personal Municipal</h3>
-              <button class="btn btn-outline btn-sm" id="btnNewFeedback">+ Registrar Feedback</button>
-            </div>
-            <div id="feedbackList" class="alerts-feed"></div>
-          </div>
-        </div>
-      </section>
+      <footer class="page-foot">
+        <p>MuniYau ML · Sistema de gestión documental predictiva — Proyecto académico SENATI · PIAD-528</p>
+        <p class="page-foot-note">Los datos personales se almacenan con hash SHA-256 y enmascaramiento de DNI.</p>
+      </footer>
     </main>
   </div>
 
-  <!-- MODAL NUEVO TRÁMITE -->
-  <div id="modalTramite" class="modal hidden">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h3>Registrar Trámite — Clasificación y Alerta ML en Vivo</h3>
-        <button class="close-btn" onclick="closeModal('modalTramite')">&times;</button>
+  <!-- Diálogo: Nuevo trámite -->
+  <dialog id="modalTramite" class="dialog" aria-labelledby="dlgTramiteTitle">
+    <form method="dialog" class="dialog-head">
+      <div>
+        <h2 id="dlgTramiteTitle">Registrar trámite</h2>
+        <p>Clasificación automática y alerta en vivo con los modelos entrenados.</p>
       </div>
-      <form id="formTramite" class="form-grid">
-        <label>DNI Ciudadano <input name="dni" required minlength="8" maxlength="8" value="74125896" /></label>
-        <label>Nombres y Apellidos <input name="nombres_ciudadano" required value="Marcos Antonio Quispe" /></label>
-        <label>Correo Electrónico <input name="correo" type="email" required value="m.quispe@correo.pe" /></label>
-        <label>Teléfono <input name="telefono" required value="987112233" /></label>
-        <label>Tipo de Trámite
-          <select name="tipo_codigo" required>
-            <option value="CERT-ITSE">CERT-ITSE · Certificado Defensa Civil (ITSE)</option>
-            <option value="LIC-FUNC">LIC-FUNC · Licencia de Funcionamiento</option>
-            <option value="LIC-EDIF">LIC-EDIF · Licencia de Edificación</option>
-            <option value="FRAC-TRIB">FRAC-TRIB · Fraccionamiento Tributario</option>
-            <option value="PART-REG">PART-REG · Partida / Registro Civil</option>
-          </select>
-        </label>
-        <label>Canal de Ingreso
-          <select name="canal_ingreso">
-            <option value="MESA_VIRTUAL">MESA_VIRTUAL</option>
-            <option value="PRESENCIAL">PRESENCIAL</option>
-            <option value="PORTAL_WEB">PORTAL_WEB</option>
-          </select>
-        </label>
-        <label class="full">Asunto <input name="asunto" required value="Renovación urgente de certificado ITSE para centro educativo (requiere inspección prioritaria)" /></label>
-        <label class="full">Descripción <textarea name="descripcion" rows="2" required>Adjunta certificado de operatividad de extintores, pozo a tierra y plan de contingencia.</textarea></label>
-        <label>Folios <input name="folios" type="number" min="1" value="18" /></label>
-        <label>Documentación completa
-          <select name="documentos_completos">
-            <option value="true">Sí, expediente completo</option>
-            <option value="false">No, faltan requisitos</option>
-          </select>
-        </label>
-        <label class="full checkbox-row">
-          <input type="checkbox" name="consentimiento_datos" checked />
-          Consentimiento expreso de tratamiento de datos (Ley N.° 29733)
-        </label>
-        <div class="full modal-actions">
-          <button type="button" class="btn btn-outline" onclick="closeModal('modalTramite')">Cancelar</button>
-          <button type="submit" class="btn btn-primary">Predecir con ML y Registrar</button>
-        </div>
-      </form>
-      <div id="tramiteResultBox" class="result-banner hidden"></div>
-    </div>
-  </div>
+      <button class="icon-btn" value="cancel" aria-label="Cerrar diálogo" formnovalidate>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </form>
+    <form id="formTramite" class="form-grid" novalidate>
+      <div class="field">
+        <label for="t-dni">DNI del ciudadano</label>
+        <input id="t-dni" name="dni" required minlength="8" maxlength="8" inputmode="numeric" autocomplete="off" value="74125896" data-error="t-dni-error" />
+        <p class="error-msg" id="t-dni-error"><span role="img" aria-label="Error">⚠</span> Ingrese un DNI de 8 dígitos.</p>
+      </div>
+      <div class="field">
+        <label for="t-nombres">Nombres y apellidos</label>
+        <input id="t-nombres" name="nombres_ciudadano" required autocomplete="name" value="Marcos Antonio Quispe" data-error="t-nombres-error" />
+        <p class="error-msg" id="t-nombres-error"><span role="img" aria-label="Error">⚠</span> Este campo es obligatorio.</p>
+      </div>
+      <div class="field">
+        <label for="t-correo">Correo electrónico</label>
+        <input id="t-correo" name="correo" type="email" required autocomplete="email" value="m.quispe@correo.pe" data-error="t-correo-error" />
+        <p class="error-msg" id="t-correo-error"><span role="img" aria-label="Error">⚠</span> Ingrese un correo válido, por ejemplo usted@correo.pe.</p>
+      </div>
+      <div class="field">
+        <label for="t-telefono">Teléfono</label>
+        <input id="t-telefono" name="telefono" required inputmode="tel" autocomplete="tel" value="987112233" data-error="t-telefono-error" />
+        <p class="error-msg" id="t-telefono-error"><span role="img" aria-label="Error">⚠</span> Este campo es obligatorio.</p>
+      </div>
+      <div class="field">
+        <label for="t-tipo">Tipo de trámite</label>
+        <select id="t-tipo" name="tipo_codigo" required>
+          <option value="CERT-ITSE">CERT-ITSE · Certificado Defensa Civil (ITSE)</option>
+          <option value="LIC-FUNC">LIC-FUNC · Licencia de Funcionamiento</option>
+          <option value="LIC-EDIF">LIC-EDIF · Licencia de Edificación</option>
+          <option value="FRAC-TRIB">FRAC-TRIB · Fraccionamiento Tributario</option>
+          <option value="PART-REG">PART-REG · Partida / Registro Civil</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="t-canal">Canal de ingreso</label>
+        <select id="t-canal" name="canal_ingreso">
+          <option value="MESA_VIRTUAL">Mesa virtual</option>
+          <option value="PRESENCIAL">Presencial</option>
+          <option value="PORTAL_WEB">Portal web</option>
+        </select>
+      </div>
+      <div class="field span-2">
+        <label for="t-asunto">Asunto</label>
+        <input id="t-asunto" name="asunto" required value="Renovación urgente de certificado ITSE para centro educativo (requiere inspección prioritaria)" data-error="t-asunto-error" />
+        <p class="error-msg" id="t-asunto-error"><span role="img" aria-label="Error">⚠</span> Describa el asunto en al menos 5 caracteres.</p>
+      </div>
+      <div class="field span-2">
+        <label for="t-desc">Descripción</label>
+        <textarea id="t-desc" name="descripcion" rows="2" required data-error="t-desc-error">Adjunta certificado de operatividad de extintores, pozo a tierra y plan de contingencia.</textarea>
+        <p class="error-msg" id="t-desc-error"><span role="img" aria-label="Error">⚠</span> Este campo es obligatorio.</p>
+      </div>
+      <div class="field">
+        <label for="t-folios">Folios</label>
+        <input id="t-folios" name="folios" type="number" min="1" max="200" inputmode="numeric" value="18" />
+      </div>
+      <div class="field">
+        <label for="t-docs">Documentación completa</label>
+        <select id="t-docs" name="documentos_completos">
+          <option value="true">Sí, expediente completo</option>
+          <option value="false">No, faltan requisitos</option>
+        </select>
+      </div>
+      <label class="check-row span-2">
+        <input type="checkbox" name="consentimiento_datos" checked required />
+        <span>Consentimiento expreso de tratamiento de datos personales (Ley N.° 29733).</span>
+      </label>
+      <div class="dialog-actions span-2">
+        <button type="button" class="btn btn-ghost" data-close="modalTramite">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Predecir con ML y registrar</button>
+      </div>
+    </form>
+    <div id="tramiteResultBox" class="result-banner" hidden></div>
+  </dialog>
 
-  <!-- MODAL EVALUAR CV -->
-  <div id="modalCv" class="modal hidden">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h3>Evaluación Automatizada de Currículo CAS (ML)</h3>
-        <button class="close-btn" onclick="closeModal('modalCv')">&times;</button>
+  <!-- Diálogo: Evaluar CV -->
+  <dialog id="modalCv" class="dialog" aria-labelledby="dlgCvTitle">
+    <form method="dialog" class="dialog-head">
+      <div>
+        <h2 id="dlgCvTitle">Evaluar currículo CAS</h2>
+        <p>El modelo calcula afinidad con el perfil del puesto y clasifica al postulante.</p>
       </div>
-      <form id="formCv" class="form-grid">
-        <label>Convocatoria CAS
-          <select name="codigo_cas">
-            <option value="CAS-003-2026">CAS-003-2026 · Especialista Software e IA</option>
-            <option value="CAS-001-2026">CAS-001-2026 · Analista Gestión Documental</option>
-            <option value="CAS-002-2026">CAS-002-2026 · Especialista Inspecciones</option>
-          </select>
-        </label>
-        <label>Postulante <input name="postulante_nombre" required value="Andrea Lucero Vega" /></label>
-        <label>DNI <input name="dni" required minlength="8" maxlength="8" value="76543210" /></label>
-        <label>Grado Académico
-          <select name="grado_academico">
-            <option value="TITULADO">TITULADO</option>
-            <option value="MAESTRIA">MAESTRIA</option>
-            <option value="BACHILLER">BACHILLER</option>
-            <option value="TECNICO">TECNICO</option>
-          </select>
-        </label>
-        <label>Años de Experiencia <input name="anios_experiencia" type="number" min="0" value="4" /></label>
-        <label>Certificaciones Clave <input name="certificaciones_clave" type="number" min="0" value="3" /></label>
-        <label class="full">Resumen / Texto del CV
-          <textarea name="texto_cv" rows="3" required>Ingeniero de Software con 4 años de experiencia en Python, scikit-learn, FastAPI, API REST, SQL, Docker y modelos predictivos de Machine Learning y NLP.</textarea>
-        </label>
-        <div class="full modal-actions">
-          <button type="button" class="btn btn-outline" onclick="closeModal('modalCv')">Cancelar</button>
-          <button type="submit" class="btn btn-primary">Evaluar y Rankear CV</button>
-        </div>
-      </form>
-      <div id="cvResultBox" class="result-banner hidden"></div>
-    </div>
-  </div>
+      <button class="icon-btn" value="cancel" aria-label="Cerrar diálogo" formnovalidate>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </form>
+    <form id="formCv" class="form-grid" novalidate>
+      <div class="field">
+        <label for="c-cas">Convocatoria CAS</label>
+        <select id="c-cas" name="codigo_cas">
+          <option value="CAS-003-2026">CAS-003-2026 · Especialista Software e IA</option>
+          <option value="CAS-001-2026">CAS-001-2026 · Analista Gestión Documental</option>
+          <option value="CAS-002-2026">CAS-002-2026 · Especialista Inspecciones</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="c-nombre">Postulante</label>
+        <input id="c-nombre" name="postulante_nombre" required autocomplete="name" value="Andrea Lucero Vega" data-error="c-nombre-error" />
+        <p class="error-msg" id="c-nombre-error"><span role="img" aria-label="Error">⚠</span> Este campo es obligatorio.</p>
+      </div>
+      <div class="field">
+        <label for="c-dni">DNI</label>
+        <input id="c-dni" name="dni" required minlength="8" maxlength="8" inputmode="numeric" autocomplete="off" value="76543210" data-error="c-dni-error" />
+        <p class="error-msg" id="c-dni-error"><span role="img" aria-label="Error">⚠</span> Ingrese un DNI de 8 dígitos.</p>
+      </div>
+      <div class="field">
+        <label for="c-grado">Grado académico</label>
+        <select id="c-grado" name="grado_academico">
+          <option value="TITULADO">Titulado</option>
+          <option value="MAESTRIA">Maestría</option>
+          <option value="BACHILLER">Bachiller</option>
+          <option value="TECNICO">Técnico</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="c-exp">Años de experiencia</label>
+        <input id="c-exp" name="anios_experiencia" type="number" min="0" max="40" inputmode="numeric" value="4" />
+      </div>
+      <div class="field">
+        <label for="c-cert">Certificaciones clave</label>
+        <input id="c-cert" name="certificaciones_clave" type="number" min="0" max="30" inputmode="numeric" value="3" />
+      </div>
+      <div class="field span-2">
+        <label for="c-texto">Resumen del CV</label>
+        <textarea id="c-texto" name="texto_cv" rows="3" required data-error="c-texto-error">Ingeniero de Software con 4 años de experiencia en Python, scikit-learn, FastAPI, API REST, SQL, Docker y modelos predictivos de Machine Learning y NLP.</textarea>
+        <p class="error-msg" id="c-texto-error"><span role="img" aria-label="Error">⚠</span> Pegue el resumen del currículo.</p>
+      </div>
+      <div class="dialog-actions span-2">
+        <button type="button" class="btn btn-ghost" data-close="modalCv">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Evaluar y rankear</button>
+      </div>
+    </form>
+    <div id="cvResultBox" class="result-banner" hidden></div>
+  </dialog>
 
-  <!-- MODAL FEEDBACK -->
-  <div id="modalFeedback" class="modal hidden">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h3>Registrar Feedback de Ajuste ML</h3>
-        <button class="close-btn" onclick="closeModal('modalFeedback')">&times;</button>
+  <!-- Diálogo: Feedback -->
+  <dialog id="modalFeedback" class="dialog" aria-labelledby="dlgFbTitle">
+    <form method="dialog" class="dialog-head">
+      <div>
+        <h2 id="dlgFbTitle">Registrar feedback</h2>
+        <p>Su confirmación se usa para reentrenar los modelos de priorización.</p>
       </div>
-      <form id="formFeedback" class="form-grid">
-        <label>ID Trámite <input name="tramite_id" type="number" min="1" value="1" required /></label>
-        <label>Autor
-          <select name="autor_tipo">
-            <option value="CIUDADANO">CIUDADANO</option>
-            <option value="PERSONAL">PERSONAL</option>
-          </select>
-        </label>
-        <label>Calificación (1-5) <input name="calificacion" type="number" min="1" max="5" value="5" required /></label>
-        <label>Prioridad Real Confirmada
-          <select name="prioridad_real_confirmada">
-            <option value="CRITICA">CRITICA</option>
-            <option value="ALTA">ALTA</option>
-            <option value="MEDIA">MEDIA</option>
-            <option value="BAJA">BAJA</option>
-          </select>
-        </label>
-        <label class="full">Comentario <textarea name="comentario" rows="2" required>La prioridad asignada coincidió con la urgencia real del expediente.</textarea></label>
-        <div class="full modal-actions">
-          <button type="button" class="btn btn-outline" onclick="closeModal('modalFeedback')">Cancelar</button>
-          <button type="submit" class="btn btn-primary">Guardar Feedback</button>
-        </div>
-      </form>
-    </div>
-  </div>
+      <button class="icon-btn" value="cancel" aria-label="Cerrar diálogo" formnovalidate>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </form>
+    <form id="formFeedback" class="form-grid" novalidate>
+      <div class="field">
+        <label for="f-id">ID de trámite</label>
+        <input id="f-id" name="tramite_id" type="number" min="1" inputmode="numeric" value="1" required data-error="f-id-error" />
+        <p class="error-msg" id="f-id-error"><span role="img" aria-label="Error">⚠</span> Ingrese el identificador del trámite.</p>
+      </div>
+      <div class="field">
+        <label for="f-autor">Autor</label>
+        <select id="f-autor" name="autor_tipo">
+          <option value="CIUDADANO">Ciudadano</option>
+          <option value="PERSONAL">Personal municipal</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-cal">Calificación (1–5)</label>
+        <input id="f-cal" name="calificacion" type="number" min="1" max="5" inputmode="numeric" value="5" required />
+      </div>
+      <div class="field">
+        <label for="f-prio">Prioridad real confirmada</label>
+        <select id="f-prio" name="prioridad_real_confirmada">
+          <option value="CRITICA">Crítica</option>
+          <option value="ALTA">Alta</option>
+          <option value="MEDIA">Media</option>
+          <option value="BAJA">Baja</option>
+        </select>
+      </div>
+      <div class="field span-2">
+        <label for="f-com">Comentario</label>
+        <textarea id="f-com" name="comentario" rows="2" required data-error="f-com-error">La prioridad asignada coincidió con la urgencia real del expediente.</textarea>
+        <p class="error-msg" id="f-com-error"><span role="img" aria-label="Error">⚠</span> Este campo es obligatorio.</p>
+      </div>
+      <div class="dialog-actions span-2">
+        <button type="button" class="btn btn-ghost" data-close="modalFeedback">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Guardar feedback</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="visually-hidden" aria-live="polite" id="announcer"></div>
 
   <script src="/static/app.js"></script>
 </body>

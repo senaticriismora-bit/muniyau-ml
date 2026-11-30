@@ -6,6 +6,7 @@ con el contenido del proyecto. Las capturas van en las páginas de propuesta
 """
 
 import os
+import re
 
 import pymupdf
 
@@ -19,12 +20,74 @@ NEGRO = (0.08, 0.08, 0.08)
 GRIS = (0.35, 0.35, 0.35)
 FUENTE = "helv"
 
+REPLAZOS = {
+    "Implementacion": "Implementación", "implementacion": "implementación",
+    "gestion": "gestión", "Gestion": "Gestión",
+    "curriculos": "currículos", "Curriculos": "Currículos",
+    "problematica": "problemática", "Problematica": "Problemática",
+    "disenar": "diseñar", "Disenar": "Diseñar",
+    "diseno": "diseño", "Diseno": "Diseño",
+    "tecnicos": "técnicos", "Tecnicos": "Técnicos",
+    "derivacion": "derivación", "Derivacion": "Derivación",
+    "homogeneos": "homogéneos",
+    "priorizacion": "priorización", "Priorizacion": "Priorización",
+    "criticos": "críticos", "Criticos": "Críticos",
+    "estimacion": "estimación", "Estimacion": "Estimación",
+    "seleccion": "selección", "Seleccion": "Selección",
+    "paginas": "páginas", "Paginas": "Páginas",
+    "R2": "R²",
+    "Edificacion": "Edificación", "Habilitacion": "Habilitación",
+    "revision": "revisión", "Revision": "Revisión",
+    "inspeccion": "inspección", "Inspeccion": "Inspección",
+    "descripcion": "descripción", "Descripcion": "Descripción",
+    "tramites": "trámites", "Tramites": "Trámites",
+    "tramite": "trámite", "Tramite": "Trámite",
+    "numero": "número", "Numero": "Número",
+    "areas": "áreas", "Areas": "Áreas", "area": "área", "Area": "Área",
+    "curriculum": "currículum",
+    "academico": "académico", "Academico": "Académico",
+    "Recoleccion": "Recolección", "digitalizacion": "digitalización",
+    "Precision": "Precisión", "precision": "precisión",
+    "particion": "partición", "confusion": "confusión",
+    "atencion": "atención", "Atencion": "Atención",
+    "satisfaccion": "satisfacción",
+    "Alineacion": "Alineación", "alineacion": "alineación",
+    "Capacitacion": "Capacitación", "capacitacion": "capacitación",
+    "acompanamiento": "acompañamiento",
+    "Calificacion": "Calificación", "calificacion": "calificación",
+    "Validacion": "Validación", "validacion": "validación",
+    "historico": "histórico", "Historico": "Histórico",
+    "recepcion": "recepción", "Recepcion": "Recepción",
+    "evalua": "evalúa", "auditoria": "auditoría",
+    "ejecucion": "ejecución", "Ejecucion": "Ejecución",
+    "metricas": "métricas", "Metricas": "Métricas",
+    "autenticacion": "autenticación", "Autenticacion": "Autenticación",
+    "minimo": "mínimo", "Minimo": "Mínimo",
+    "proteccion": "protección", "Proteccion": "Protección",
+    "automaticas": "automáticas", "Automaticas": "Automáticas",
+    "Publica": "Pública", "publica": "pública",
+    "energetica": "energética", "Energetica": "Energética",
+    "verificacion": "verificación", "Verificacion": "Verificación",
+    "Normalizacion": "Normalización", "normalizacion": "normalización",
+    "Evaluacion": "Evaluación", "evaluacion": "evaluación",
+    "segun": "según", "Telefono": "Teléfono",
+    "Energia": "Energía", "electrica": "eléctrica",
+    "solucion": "solución", "Solucion": "Solución",
+    "Calculados": "Calculados",
+}
+PATRON = re.compile(r"\b(" + "|".join(sorted(REPLAZOS, key=len, reverse=True)) + r")\b")
+
+
+def normalizar(texto):
+    return PATRON.sub(lambda m: REPLAZOS[m.group(0)], texto)
+
 
 def ancho(texto, size):
     return pymupdf.get_text_length(texto, fontname=FUENTE, fontsize=size)
 
 
 def escribir(page, texto, x, y, size=8, color=NEGRO, bold=False):
+    texto = normalizar(texto)
     font = "hebo" if bold else FUENTE
     page.insert_text((x, y), texto, fontsize=size, fontname=font, color=color)
     return ancho(texto, size)
@@ -48,7 +111,7 @@ def envolver(texto, size, ancho_max):
 
 def bloque(page, texto, x, y, ancho_max, size=8, interlinea=10, color=NEGRO,
            max_lineas=None, bold=False):
-    lineas = envolver(texto, size, ancho_max)
+    lineas = envolver(normalizar(texto), size, ancho_max)
     if max_lineas:
         lineas = lineas[:max_lineas]
     fuente = "hebo" if bold else FUENTE
@@ -278,7 +341,7 @@ def pagina_captura(doc, indice_plantilla, imagen, captura, numero):
     ancho_titulo = pymupdf.get_text_length(titulo, fontname="hebo", fontsize=size)
     page.insert_text(((595.32 - ancho_titulo) / 2, 92), titulo, fontsize=size,
                      fontname="hebo", color=(1, 1, 1))
-    subtitulo = "(Evidencias visuales del prototipo en ejecucion)"
+    subtitulo = normalizar("(Evidencias visuales del prototipo en ejecucion)")
     size = 8
     ancho_sub = pymupdf.get_text_length(subtitulo, fontname=FUENTE, fontsize=size)
     page.insert_text(((595.32 - ancho_sub) / 2, 106), subtitulo, fontsize=size,

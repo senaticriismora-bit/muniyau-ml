@@ -1,0 +1,128 @@
+{
+  "entrenado_en": "2026-11-30T08:50:39",
+  "registros_feedback_extra": 4,
+  "modelo_enrutamiento": {
+    "nombre": "Enrutador Documental NLP (TF-IDF + LogisticRegression)",
+    "muestras_entrenamiento": 963,
+    "muestras_prueba": 241,
+    "accuracy": 1.0,
+    "f1_macro": 1.0,
+    "precision_macro": 1.0,
+    "recall_macro": 1.0
+  },
+  "modelo_prioridad": {
+    "nombre": "Clasificador de Prioridad y Riesgo (GradientBoostingClassifier)",
+    "muestras_entrenamiento": 963,
+    "muestras_prueba": 241,
+    "accuracy": 0.722,
+    "f1_macro": 0.6986,
+    "precision_macro": 0.7053,
+    "recall_macro": 0.6961,
+    "roc_auc_ovr": 0.9272,
+    "labels": [
+      "BAJA",
+      "MEDIA",
+      "ALTA",
+      "CRITICA"
+    ],
+    "confusion_matrix": [
+      [
+        21,
+        10,
+        0,
+        0
+      ],
+      [
+        7,
+        27,
+        19,
+        1
+      ],
+      [
+        2,
+        10,
+        54,
+        6
+      ],
+      [
+        0,
+        0,
+        12,
+        72
+      ]
+    ],
+    "feature_importance": [
+      {
+        "feature": "Texto del Asunto (TF-IDF)",
+        "importance": 0.3844
+      },
+      {
+        "feature": "dias_transcurridos",
+        "importance": 0.1955
+      },
+      {
+        "feature": "ratio_carga",
+        "importance": 0.1219
+      },
+      {
+        "feature": "documentos_completos",
+        "importance": 0.0809
+      },
+      {
+        "feature": "folios",
+        "importance": 0.068
+      },
+      {
+        "feature": "ratio_plazo",
+        "importance": 0.0604
+      },
+      {
+        "feature": "carga_area_actual",
+        "importance": 0.0306
+      },
+      {
+        "feature": "sla_dias_tupa",
+        "importance": 0.0191
+      }
+    ]
+  },
+  "modelo_tiempo": {
+    "nombre": "Estimador de Tiempo de Atención (GradientBoostingRegressor)",
+    "muestras_entrenamiento": 963,
+    "muestras_prueba": 241,
+    "mae_dias": 0.7173,
+    "rmse_dias": 0.8921,
+    "r2": 0.9734
+  },
+  "modelo_curriculos": {
+    "nombre": "Selector de Currículos CAS NLP (TF-IDF + RandomForestClassifier)",
+    "muestras_entrenamiento": 240,
+    "muestras_prueba": 60,
+    "accuracy": 0.8167,
+    "f1_macro": 0.8168,
+    "precision_macro": 0.8205,
+    "recall_macro": 0.8214,
+    "labels": [
+      "NO_APTO",
+      "APTO",
+      "APTO_PRIORITARIO"
+    ],
+    "confusion_matrix": [
+      [
+        17,
+        6,
+        0
+      ],
+      [
+        2,
+        14,
+        2
+      ],
+      [
+        0,
+        1,
+        18
+      ]
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Data y modelos (grandes o sensibles)
+data/*.db
+data/*.csv
+
+# Modelos entrenados (regenerables)
+models/*.joblib
+
+# Assets generados (regenerables)
+assets/fig*.png
+assets/_diag*.html
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+*.tar
+
+# Secretos
+.env
+*.env
+secrets.json
